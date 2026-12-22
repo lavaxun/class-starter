@@ -32,6 +32,8 @@ Follow the existing project patterns and stack notes in `AGENTS.md`: **Next.js 1
 
 Follow `AGENTS.md` and use the **Vercel CLI only**, for example `vercel deploy --prod`.
 
+Vercel's free Hobby plan is only for demos and personal, non-commercial projects: Vercel may disable it at any time, and may use Hobby content for AI Model Training. Use Hobby for the classroom demo, and upgrade to Pro if you are building a real business.
+
 ## Troubleshooting
 
 | Problem | Fix |
