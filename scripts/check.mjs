@@ -15,7 +15,7 @@ const ports = Array.from({ length: 11 }, (_, i) => 3000 + i); // Next moves to t
 
 // The Claude desktop app on Windows is a Store-style package: GitHub CLI and Vercel sign-ins made from it are saved
 // in its own private copy of AppData (%LOCALAPPDATA%\Packages\Claude_<id>\LocalCache\Roaming), which a normal
-// window cannot see. Supabase saves to the home folder, which both share. When a person runs these scripts in a
+// window cannot see. Supabase saves to Windows Credential Manager (per Windows user), with a home-folder token file fallback. When a person runs these scripts in a
 // normal window (a terminal, not an AI), point both tools at the Claude copy if it exists, so the window checks and
 // signs in the same place Claude reads. Inside Claude (no terminal) the tools already see that copy.
 function claudeAppConfig() {
