@@ -34,7 +34,7 @@ npm run dev
 
 按照 `AGENTS.md`，**只用 Vercel CLI** 部署，例如 `vercel deploy --prod`。
 
-Vercel 免费 Hobby 方案只适合课堂演示和个人非商业项目：Vercel 可能随时停用它，并可能将 Hobby 内容用于 AI 模型训练。课堂演示可以用 Hobby；如果要做真正的生意，请升级到 Pro。
+Vercel 免费的 Hobby 方案，用来上课和尝试自己的想法很合适。等你的生意开始依赖这套系统时，再改用 Pro。
 
 ## 常见问题
 
