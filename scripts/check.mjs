@@ -128,6 +128,13 @@ const MIN_SUPABASE = "3.0.0";
 export const isIntelMac = (platform = process.platform, arch = process.arch, arm64 = () => spawnSync("sysctl", ["-n", "hw.optional.arm64"], { encoding: "utf8" }).stdout) =>
   platform === "darwin" && arch === "x64" && String(arm64() ?? "").trim() !== "1";
 export const intelBin = () => join(homedir(), ".aiclass", "bin");
+// A Mac app opened from the Dock may not have Homebrew's or the setup scripts' folders on PATH. Add them for every
+// command below (gh, npm, supabase, vercel), so a stale app PATH does not make an installed tool look missing.
+if (process.platform === "darwin") {
+  const extra = [join(homedir(), ".aiclass", "npm", "bin"), "/opt/homebrew/bin", "/usr/local/bin"];
+  if (isIntelMac()) extra.unshift(intelBin());
+  process.env.PATH = [...extra, process.env.PATH].filter(Boolean).join(":");
+}
 export const upgradeCommand = (platform = process.platform, intel = isIntelMac(platform)) =>
   platform === "win32"
     ? "scoop update; scoop update supabase" // bare `scoop update` pulls the buckets first; alone, the app update can read a stale bucket
