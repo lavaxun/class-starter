@@ -26,7 +26,7 @@ Tell your coding agent what you want to build. Before writing code, it reads `AG
 
 ## Tech stack
 
-Follow the existing project patterns and stack notes in `AGENTS.md`: **Next.js 16 (App Router) + TypeScript**, **Tailwind + shadcn/ui**, **layouts for phone and computer**, and **recharts** for charts.
+The starter uses **Next.js 16 (App Router) + TypeScript**, **Tailwind + shadcn/ui**, layouts for phone and computer, and **recharts** for charts. Follow the tools listed in `AGENTS.md` for your project: **Next.js**, **Tailwind and shadcn/ui**, **Supabase** for database and login, **OpenRouter** for AI features, and **Vercel** for going online.
 
 ## Deploy
 

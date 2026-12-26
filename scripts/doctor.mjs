@@ -16,7 +16,9 @@ const AGENTS = join(root, "AGENTS.md");
 const PROJECT = join(root, "PROJECT.md");
 const SECTION = "## What this project is";
 const BLANK = "<to fill in>";
-const ANSWER = /^(- \*\*(?:Who uses it|What it solves|What success looks like|Phone or computer)\*\*:)[ \t]*(.*)$/;
+const ANSWER = /^(- \*\*(?:Who uses it|What(?: annoying task)? it solves|What success looks like|Phone or computer)\*\*:)[ \t]*(.*)$/;
+// Older AGENTS.md versions called this answer "What it solves".
+const answerKey = (label) => label.replace("What annoying task it solves", "What it solves");
 // A PROJECT.md title that holds no project facts.
 const HEADING = /^#+\s*(what this project is|project|project\.md|project facts|project notes)?\s*$/i;
 // The AGENTS.md versions that kept the answers in PROJECT.md.
@@ -53,7 +55,7 @@ function readNotes(lines) {
   for (const line of lines) {
     const m = line.trim().match(ANSWER);
     if (m) {
-      if (m[2].trim() && m[2].trim() !== BLANK) notes.answers[m[1]] = m[2].trim();
+      if (m[2].trim() && m[2].trim() !== BLANK) notes.answers[answerKey(m[1])] = m[2].trim();
     } else if (line.trim() && !course.has(line.trim()) && !HEADING.test(line.trim())) {
       // A "#" or "##" title from PROJECT.md would end the section in AGENTS.md: make it a "###" title.
       notes.extra.push(line.trimEnd().replace(/^#{1,2}\s+/, "### "));
@@ -72,7 +74,7 @@ function fillNotes(text, { answers, extra }) {
     const m = line.match(ANSWER);
     if (!m) return;
     last = i;
-    if (m[2].trim() === BLANK && answers[m[1]]) lines[i] = `${m[1]} ${answers[m[1]]}`;
+    if (m[2].trim() === BLANK && answers[answerKey(m[1])]) lines[i] = `${m[1]} ${answers[answerKey(m[1])]}`;
   });
   const missing = [...new Set(extra)].filter((e) => !lines.some((l) => l.trim() === e.trim()));
   if (missing.length && last !== -1) lines.splice(last + 1, 0, "", ...missing);
@@ -125,7 +127,7 @@ function restoreAnswers() {
     const now = {};
     for (const line of text.split(/\r?\n/)) {
       const m = line.match(ANSWER);
-      if (m) now[m[1]] = m[2].trim();
+      if (m) now[answerKey(m[1])] = m[2].trim();
     }
     if (Object.entries(fromProject.answers).every(([label, answer]) => now[label] === answer)) {
       rmSync(PROJECT);
