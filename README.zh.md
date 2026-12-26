@@ -28,7 +28,7 @@ npm run dev
 
 ## 技术栈
 
-起步项目使用 **Next.js 16（App Router）+ TypeScript**、**Tailwind + shadcn/ui**、适合手机和电脑的布局，以及用于图表的 **recharts**。项目使用的工具请遵循 `AGENTS.md`：**Next.js**、**Tailwind 和 shadcn/ui**、用于数据库和登录的 **Supabase**、用于 AI 功能的 **OpenRouter**，以及用于上线的 **Vercel**。
+起步项目使用 **Next.js 16（App Router）+ TypeScript**、**Tailwind + shadcn/ui**、适合手机和电脑的布局，以及用于图表的 **recharts**。项目使用的技术栈请遵循 `AGENTS.md`：**Next.js**、**Tailwind 和 shadcn/ui**、用于数据库和登录的 **Supabase**、用于 AI 功能的 **OpenRouter**，以及用于上线的 **Vercel**。
 
 ## 部署
 

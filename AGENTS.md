@@ -18,7 +18,7 @@ If a line below still says `<to fill in>`, ask me about it before you start buil
 - **What success looks like**: <to fill in>
 - **Phone or computer**: <to fill in>
 
-## Tools
+## Tech stack
 
 Set these up and run them yourself. Only ask me to do something on a website when you can't do it for me.
 
@@ -29,7 +29,7 @@ Set these up and run them yourself. Only ask me to do something on a website whe
 - **AI features:** If my project needs an outside AI service, suggest that I sign up for an OpenRouter account and top up some credits.
 - **Going online:** Vercel, through the `vercel` CLI.
 
-## Keep me safe
+## Ground rules
 
 - **My data:** People can only see and change what they are allowed to. Turn on Row Level Security for every table. Ask me before deleting or overwriting anything.
 - **My keys:** Keep secret keys out of the chat, the code and GitHub. When we need one, open `.env.local` so I can paste it there myself.
