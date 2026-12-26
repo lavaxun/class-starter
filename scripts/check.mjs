@@ -15,7 +15,7 @@ const ports = Array.from({ length: 11 }, (_, i) => 3000 + i); // Next moves to t
 
 // The Claude desktop app on Windows is a Store-style package: GitHub CLI and Vercel sign-ins made from it are saved
 // in its own private copy of AppData (%LOCALAPPDATA%\Packages\Claude_<id>\LocalCache\Roaming), which a normal
-// window cannot see. Supabase saves to the home folder, which both share. When a person runs these scripts in a
+// window cannot see. Supabase saves to Windows Credential Manager (per Windows user), with a home-folder token file fallback. When a person runs these scripts in a
 // normal window (a terminal, not an AI), point both tools at the Claude copy if it exists, so the window checks and
 // signs in the same place Claude reads. Inside Claude (no terminal) the tools already see that copy.
 function claudeAppConfig() {
@@ -128,6 +128,13 @@ const MIN_SUPABASE = "3.0.0";
 export const isIntelMac = (platform = process.platform, arch = process.arch, arm64 = () => spawnSync("sysctl", ["-n", "hw.optional.arm64"], { encoding: "utf8" }).stdout) =>
   platform === "darwin" && arch === "x64" && String(arm64() ?? "").trim() !== "1";
 export const intelBin = () => join(homedir(), ".aiclass", "bin");
+// A Mac app opened from the Dock may not have Homebrew's or the setup scripts' folders on PATH. Add them for every
+// command below (gh, npm, supabase, vercel), so a stale app PATH does not make an installed tool look missing.
+if (process.platform === "darwin") {
+  const extra = [join(homedir(), ".aiclass", "npm", "bin"), "/opt/homebrew/bin", "/usr/local/bin"];
+  if (isIntelMac()) extra.unshift(intelBin());
+  process.env.PATH = [...extra, process.env.PATH].filter(Boolean).join(":");
+}
 export const upgradeCommand = (platform = process.platform, intel = isIntelMac(platform)) =>
   platform === "win32"
     ? "scoop update; scoop update supabase" // bare `scoop update` pulls the buckets first; alone, the app update can read a stale bucket

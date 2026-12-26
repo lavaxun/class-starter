@@ -64,11 +64,13 @@ async function github() {
       }
     }
     if (!opened) {
-      const m = /https:\/\/github\.com\/login\/device\S*/.exec(text);
+      const m = /https:\/\/github\.com\/login\/device[^\s]*/.exec(text);
       if (m) {
         opened = true;
-        say(`Opening ${m[0]} in the browser. Enter the code, then click Authorize.`);
-        open(m[0]);
+        const url = m[0].replace(/[),.]+$/, "");
+        say(`GitHub link: ${url}`);
+        say("If no page opened, open this link in a browser. Enter the code, then click Authorize.");
+        open(url);
       }
     }
   };
@@ -81,12 +83,34 @@ async function github() {
   return "done";
 }
 
-// vercel opens the browser itself with the code filled in; its own lines say where.
+// vercel prints the device link and code when stdin is not a terminal, but does not open a browser.
 async function vercel() {
   // One command string: Node warns (DEP0190) when separate args go through a shell.
   const child = spawn(vercelCommand("login"), { cwd: STARTER, shell: true, stdio: ["ignore", "pipe", "pipe"], windowsHide: true });
-  child.stdout.pipe(process.stdout, { end: false });
-  child.stderr.pipe(process.stderr, { end: false });
+  let text = "";
+  let opened = false;
+  const scan = (chunk) => {
+    text += chunk;
+    if (opened) return;
+    const clean = text.split(`${String.fromCharCode(27)}[`).map((part, i) => (i ? part.replace(/^\d*m/, "") : part)).join("");
+    const m = /https:\/\/vercel\.com\/oauth\/device[^\s]*/.exec(clean);
+    if (!m) return;
+    opened = true;
+    const url = m[0].replace(/[),.]+$/, "");
+    const code = /[?&]user_code=([A-Za-z0-9-]+)/.exec(url)?.[1] ?? "";
+    if (code) say(`Vercel code: ${code}`);
+    say(`Vercel link: ${url}`);
+    say("If no page opened, open this link in a browser.");
+    open(url);
+  };
+  child.stdout.on("data", (d) => {
+    process.stdout.write(d);
+    scan(String(d));
+  });
+  child.stderr.on("data", (d) => {
+    process.stderr.write(d);
+    scan(String(d));
+  });
   const code = await exited(child);
   return code === "timeout" ? "timeout" : code === 0 ? "done" : "failed";
 }
@@ -108,9 +132,9 @@ async function supabase() {
     spawn("open", ["-a", "Terminal", file], { stdio: "ignore" }).on("error", () => {});
   } else say(`No window can be opened here. A person must run this in their own terminal (an AI must not run it itself): cd "${STARTER}" && "${computer}" login --agent no`);
   say("A new terminal window opened for Supabase. In that window:");
-  say("  1. Press Enter (a browser page opens).");
-  say("  2. Sign in with GitHub and click Authorize.");
-  say("  3. Click Copy on the verification code, paste it into the terminal window and press Enter.");
+  say("  1. Press Enter; the window shows a link and code (a browser page should open).");
+  say("  2. If no page opened, open the link shown in that window.");
+  say("  3. Sign in with GitHub, click Authorize, click Copy on the code, paste it into the window and press Enter.");
   const end = Date.now() + LIMIT_MS;
   while (Date.now() < end) {
     await sleep(5000);
