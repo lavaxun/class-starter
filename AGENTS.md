@@ -1,5 +1,3 @@
-# AGENTS.md
-
 ## How to work with me
 
 - **I'm not a programmer.** Do the technical work yourself, and talk to me in plain everyday words, in the language I write in.
